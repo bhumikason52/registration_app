@@ -9,7 +9,7 @@ You need **Python 3.12 or newer** and **git**. Everything else is installed for 
 ### Mac / Linux
 
 ```bash
-git clone <this-repo-url> rebind_rise_setup
+git clone https://github.com/mahadevTW/rebind_rise_setup.git rebind_rise_setup
 cd rebind_rise_setup
 bash setup.sh
 ```
@@ -19,7 +19,7 @@ bash setup.sh
 Open **PowerShell** (not Command Prompt):
 
 ```powershell
-git clone <this-repo-url> rebind_rise_setup
+git clone https://github.com/mahadevTW/rebind_rise_setup.git rebind_rise_setup
 cd rebind_rise_setup
 powershell -ExecutionPolicy Bypass -File setup.ps1
 ```
