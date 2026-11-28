@@ -74,6 +74,22 @@ else
         info "brew install python@3.12"
         brew install python@3.12 || { fail "brew install failed"; exit 1; }
         export PATH="$(brew --prefix python@3.12)/bin:$PATH"
+    elif [[ "$OS" == "Darwin" ]]; then
+        # No Homebrew (typical on a new Mac): use the official python.org installer.
+        PKG_URL="https://www.python.org/ftp/python/3.12.10/python-3.12.10-macos11.pkg"
+        PKG_FILE="$(mktemp -d)/python-3.12.10-macos11.pkg"
+        info "Homebrew not found - downloading the official Python 3.12 installer from python.org"
+        if ! curl -fL --progress-bar -o "$PKG_FILE" "$PKG_URL"; then
+            fail "Download failed. Check your internet connection or install Python manually:"
+            echo "  https://www.python.org/downloads/   then re-run: bash setup.sh"
+            exit 1
+        fi
+        info "Installing Python 3.12 (macOS will ask for your Mac password)"
+        if ! sudo installer -pkg "$PKG_FILE" -target /; then
+            fail "Python installer failed. Install it manually from https://www.python.org/downloads/ and re-run: bash setup.sh"
+            exit 1
+        fi
+        rm -f "$PKG_FILE"
     elif [[ "$OS" == "Linux" ]] && command -v apt-get >/dev/null 2>&1; then
         info "sudo apt-get install python3.12 python3.12-venv"
         sudo apt-get update -q

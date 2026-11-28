@@ -26,7 +26,7 @@ powershell -ExecutionPolicy Bypass -File setup.ps1
 
 The script will:
 
-1. Find Python 3.12+ (and try to install it with Homebrew / apt / dnf / winget if it is missing)
+1. Find Python 3.12+ (if it is missing, it installs it: Homebrew or the official python.org installer on Mac, apt/dnf on Linux, winget on Windows)
 2. Create a virtual environment in `venv/`
 3. Install everything in `requirements.txt`
 4. Register a Jupyter kernel called **Rebind Rise (venv)**
@@ -105,6 +105,7 @@ Pick the **Rebind Rise (venv)** kernel when prompted.
 |---|---|
 | PowerShell: "running scripts is disabled" | Run once: `Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser`, then re-run. Or keep using the `-ExecutionPolicy Bypass` command above. |
 | `Activate.ps1` is blocked | Same fix as above. |
+| Mac: script asks for your password during Python install | Expected. The official python.org installer needs admin rights; type your Mac login password (nothing shows while typing). |
 | "Python 3.12+ not found" right after the script installed it | Close the terminal, open a new one, and re-run the script. |
 | Windows: `python` opens the Microsoft Store | Install Python from python.org (tick **Add python.exe to PATH**) or use `py -3`. |
 | Linux: `venv` creation fails | `sudo apt install python3-venv` (or `python3.12-venv`). |
