@@ -28,7 +28,7 @@ if (-not (Test-Path "requirements.txt")) {
     exit 1
 }
 
-# ── 1. Python ────────────────────────────────────────────────────────────────
+# -- 1. Python --
 step "[1/6] Checking Python"
 
 $script:PyExe  = $null   # executable to run
@@ -96,7 +96,7 @@ if (Find-Python) {
     }
 }
 
-# ── 2. Virtual environment ───────────────────────────────────────────────────
+# -- 2. Virtual environment --
 step "[2/6] Virtual environment (.\venv)"
 
 $venvPy = Join-Path $PSScriptRoot "venv\Scripts\python.exe"
@@ -127,7 +127,7 @@ if (Test-Venv) {
 
 # We call the venv's python.exe directly, so no activation (and no execution-policy issue) is needed here.
 
-# ── 3. Dependencies ──────────────────────────────────────────────────────────
+# -- 3. Dependencies --
 step "[3/6] Installing dependencies (1-3 minutes on first run)"
 
 & $venvPy -m pip install --upgrade pip --quiet 2>$null
@@ -145,7 +145,7 @@ if ($LASTEXITCODE -ne 0) {
 }
 ok "All packages installed"
 
-# ── 4. Jupyter kernel ────────────────────────────────────────────────────────
+# -- 4. Jupyter kernel --
 step "[4/6] Registering Jupyter kernel"
 
 & $venvPy -m ipykernel install --user --name=$KernelName --display-name=$KernelDisplay 2>&1 | Out-Null
@@ -155,7 +155,7 @@ if ($LASTEXITCODE -ne 0) {
 }
 ok "Kernel '$KernelDisplay' registered"
 
-# ── 5. VS Code ───────────────────────────────────────────────────────────────
+# -- 5. VS Code --
 step "[5/6] VS Code extensions"
 
 if (Get-Command code -ErrorAction SilentlyContinue) {
@@ -169,7 +169,7 @@ if (Get-Command code -ErrorAction SilentlyContinue) {
     Write-Host "  Install the 'Jupyter' and 'Python' extensions (Microsoft) from the VS Code Extensions panel (Ctrl+Shift+X)."
 }
 
-# ── 6. Verify ────────────────────────────────────────────────────────────────
+# -- 6. Verify --
 step "[6/6] Verifying: running notebook\test_setup.ipynb"
 
 $tmpDir = Join-Path ([IO.Path]::GetTempPath()) ("rebind_rise_" + [Guid]::NewGuid().ToString("N"))

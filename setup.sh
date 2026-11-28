@@ -31,7 +31,7 @@ if [[ ! -f requirements.txt ]]; then
     exit 1
 fi
 
-# ── 1. Python ────────────────────────────────────────────────────────────────
+# -- 1. Python --
 step "[1/6] Checking Python"
 
 PYTHON=""
@@ -101,7 +101,7 @@ else
     fi
 fi
 
-# ── 2. Virtual environment ───────────────────────────────────────────────────
+# -- 2. Virtual environment --
 step "[2/6] Virtual environment (./venv)"
 
 create_venv() {
@@ -127,7 +127,7 @@ fi
 # Use the venv's interpreter explicitly; no activation needed inside this script.
 VPY="$PWD/venv/bin/python"
 
-# ── 3. Dependencies ──────────────────────────────────────────────────────────
+# -- 3. Dependencies --
 step "[3/6] Installing dependencies (1-3 minutes on first run)"
 
 "$VPY" -m pip install --upgrade pip --quiet 2>/dev/null || warn "pip upgrade failed - continuing"
@@ -141,7 +141,7 @@ if ! "$VPY" -m pip install -r requirements.txt --quiet; then
 fi
 ok "All packages installed"
 
-# ── 4. Jupyter kernel ────────────────────────────────────────────────────────
+# -- 4. Jupyter kernel --
 step "[4/6] Registering Jupyter kernel"
 
 if "$VPY" -m ipykernel install --user --name="$KERNEL_NAME" --display-name="$KERNEL_DISPLAY" >/dev/null 2>&1; then
@@ -151,7 +151,7 @@ else
     exit 1
 fi
 
-# ── 5. VS Code ───────────────────────────────────────────────────────────────
+# -- 5. VS Code --
 step "[5/6] VS Code extensions"
 
 if command -v code >/dev/null 2>&1; then
@@ -168,7 +168,7 @@ else
     echo "  Or install the 'Jupyter' and 'Python' extensions (Microsoft) from the Extensions panel."
 fi
 
-# ── 6. Verify ────────────────────────────────────────────────────────────────
+# -- 6. Verify --
 step "[6/6] Verifying: running notebook/test_setup.ipynb"
 
 TMPDIR_NB="$(mktemp -d)"

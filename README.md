@@ -37,13 +37,17 @@ If every step prints `[OK]` and you see **Setup complete**, you are done. The sc
 
 ## 2. Manual setup (your own virtual environment)
 
-Use this if you prefer to control the environment yourself, or the script does not work for you. You need Python 3.12+ already installed.
+Use this if you prefer to control the environment yourself, or the script does not work for you.
+
+**First check your Python version. You need 3.12 or newer.** The default `python3` on a fresh Mac is often 3.9, which is too old: `pip install` will fail with a confusing "No matching distribution found for fastmcp" error. If your version is older, install a newer one from [python.org](https://www.python.org/downloads/) or with `brew install python@3.12`.
 
 ### Mac / Linux
 
 ```bash
-python3 -m venv venv
+python3 --version               # must say 3.12 or higher; if not, use python3.12 / python3.13 / python3.14 below
+python3.12 -m venv venv         # use whichever 3.12+ command you have, e.g. python3.13
 source venv/bin/activate
+python --version                # confirm: 3.12+ inside the venv
 pip install --upgrade pip
 pip install -r requirements.txt
 python -m ipykernel install --user --name=rebind-rise --display-name="Rebind Rise (venv)"
@@ -53,8 +57,10 @@ python tools/check_env.py
 ### Windows (PowerShell)
 
 ```powershell
+py -3 --version                 # must say 3.12 or higher
 py -3 -m venv venv
 venv\Scripts\Activate.ps1
+python --version                # confirm: 3.12+ inside the venv
 python -m pip install --upgrade pip
 pip install -r requirements.txt
 python -m ipykernel install --user --name=rebind-rise --display-name="Rebind Rise (venv)"
@@ -102,6 +108,7 @@ Pick the **Rebind Rise (venv)** kernel when prompted.
 | "Python 3.12+ not found" right after the script installed it | Close the terminal, open a new one, and re-run the script. |
 | Windows: `python` opens the Microsoft Store | Install Python from python.org (tick **Add python.exe to PATH**) or use `py -3`. |
 | Linux: `venv` creation fails | `sudo apt install python3-venv` (or `python3.12-venv`). |
+| `pip install` fails with "No matching distribution found for fastmcp" | Your Python is older than 3.12. Check `python --version` inside the venv, delete the `venv` folder, and recreate it with a newer Python. |
 | `pip install` fails with SSL errors (corporate network) | Add `--trusted-host pypi.org --trusted-host files.pythonhosted.org` to the pip command. |
 | Notebook cannot find the kernel | Re-run the `ipykernel install` line from section 2, then restart VS Code / Jupyter. |
 | Notebook uses the wrong Python | Pick **Rebind Rise (venv)** in the kernel picker. In the first verification cell, `Kernel` must point inside this repo's `venv`. |
