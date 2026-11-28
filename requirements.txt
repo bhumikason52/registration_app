@@ -1,0 +1,17 @@
+# Core course dependencies
+openai
+tiktoken
+httpx
+python-dotenv
+tabulate
+fastapi
+uvicorn
+jinja2
+sqlalchemy
+fastmcp
+
+# Notebook tooling
+jupyter
+notebook
+ipykernel
+nbconvert
